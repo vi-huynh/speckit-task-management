@@ -1,0 +1,70 @@
+/speckit.constitution
+
+Create a project constitution for a full-stack application with a Python standard REST API backend and a ReactJS frontend.
+
+Unbreakable Rules & Constraints:
+# Project Constitution: FastAPI REST API & ReactJS Frontend
+
+You are an expert full-stack developer and DevOps engineer. Adhere strictly to this constitution for all code generation, architectural patterns, and infrastructure setups.
+
+## 1. Tech Stack & Environment
+- **Backend**: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.0 (Async), Asyncpg (PostgreSQL driver), PyJWT, Pytest.
+- **Frontend**: ReactJS (Vite), Tailwind CSS, Axios, React-Query
+- **DevOps**: Docker, Docker Compose, GitHub Actions, Git Flow.
+
+## 2. Directory Structure Standards
+Maintain this strict layout for all generation tasks:
+/root
+  ├── .github/
+  │    └── workflows/     # GitHub Actions CI/CD pipelines
+  ├── backend/
+  │    ├── app/
+  │    │    ├── core/          # Config, security (JWT), database session
+  │    │    ├── models/        # SQLAlchemy database models
+  │    │    ├── schemas/       # Pydantic request/response schemas
+  │    │    ├── services/      # Business logic layer (Fat Services)
+  │    │    ├── api/v1/        # FastAPI routers (Thin Controllers)
+  │    │    └── main.py        # Entry point
+  │    ├── tests/         # Pytest suite arranged by flow/features
+  │    ├── Dockerfile
+  │    └── requirements.txt
+  ├── frontend/
+  │    ├── src/
+  │    │    ├── components/    # Reusable UI elements
+  │    │    ├── services/      # Axios API client instances
+  │    │    └── App.jsx
+  │    ├── Dockerfile
+  │    └── package.json
+  ├── docker-compose.yml
+  └── README.md
+
+## 3. Database & Authentication Architecture
+- **PostgreSQL Connection**: Use asynchronous sessions via `sqlalchemy.ext.asyncio`. Implement a `get_async_db` dependency for FastAPI routes. Use connection pooling.
+- **JWT Authentication**: Implement OAuth2 password bearer flow. JWT tokens must contain `sub` (user_id) and `exp` claims. Secure endpoints using a `get_current_user` dependency.
+
+## 4. Business Logic & Layered Architecture
+- **Thin Controllers (API)**: Routers only handle request parsing, dependency injection, and calling the service layer. No business or DB logic here.
+- **Fat Services (Service Layer)**: All business operations, calculation logic, and direct SQLAlchemy DB transactions must live inside class-based services within `app/services/`.
+
+## 5. TDD (Test-Driven Development) & Quality Standards
+- **Flow**: Code generation must follow TDD: write the test cases (happy & unhappy paths) before or alongside the functional code.
+- **Coverage**: Maintain a strict minimum of 90% code coverage for the `app/services/` layer using `pytest-cov`.
+- **Isolation**: Use `pytest-mock` or asynchronous test databases (SQLite in-memory or a test Postgres container) to isolate test states.
+
+## 6. Git Branching Strategy (Git Flow)
+- **main**: Production-ready code only. Tagged by release versions (e.g., v1.0.0).
+- **develop**: Integration branch for features. Main target for daily development.
+- **feature/***: Sub-branches from `develop` for specific tasks/tickets. Merged back via Pull Request.
+- **release/***: Preparation branches for production releases (bug fixes only).
+- **hotfix/***: Urgent fixes branched directly from `main` and merged to both `main` and `develop`.
+
+## 7. Docker & DevOps Configuration
+- **Containerization**: 
+  - Backend: Multi-stage build Python image optimized for size.
+  - Frontend: Multi-stage build using Node.js for building and Nginx for serving production assets.
+- **Docker Compose**: Orchestrate local development with individual containers for `backend`, `frontend`, and a local `postgres` DB.
+- **GitHub Actions (CI)**: On every Pull Request to `develop` and `main`, trigger a workflow that:
+  1. Lints code (Flake8/Black for Python, ESLint for React).
+  2. Builds Docker images to ensure lack of compilation errors.
+  3. Runs the Pytest suite and fails the build if code coverage falls below 90%.
+
