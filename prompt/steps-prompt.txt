@@ -1,0 +1,1 @@
+ /speckit-specify Init project backend and frontend
