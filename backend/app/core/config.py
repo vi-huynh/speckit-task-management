@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    database_url: str = "postgresql+asyncpg://postgres:postgres@postgres:5432/task_management"
+    database_url: str
     host: str = "0.0.0.0"
     port: int = 8000
     cors_origins: list[str] = [

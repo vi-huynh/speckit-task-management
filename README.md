@@ -10,6 +10,13 @@ and a React (Vite) frontend, following the project constitution in
 
 ## Quick start (recommended)
 
+Copy the example environment file and set your own local credentials (never
+commit `.env` — it's gitignored):
+
+```bash
+cp .env.example .env
+```
+
 Start the backend, frontend, and database together with one command:
 
 ```bash
@@ -36,9 +43,12 @@ for the full validation walkthrough.
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/task_management
+export DATABASE_URL=postgresql+asyncpg://<user>:<password>@localhost:5432/task_management
 uvicorn app.main:app --reload
 ```
+
+Use the same `POSTGRES_USER`/`POSTGRES_PASSWORD`/`POSTGRES_DB` values you set
+in your local `.env`.
 
 Run the backend test suite with coverage:
 
