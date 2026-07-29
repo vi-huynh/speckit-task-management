@@ -25,6 +25,8 @@ docker compose up --build
 
 - Backend: http://localhost:8000/api/v1/health
 - Frontend: http://localhost:5173
+- Register an account: http://localhost:5173/register
+- Verify an email: http://localhost:5173/verify-email?token=...
 
 Stop everything:
 
@@ -34,6 +36,18 @@ docker compose down
 
 See [`specs/001-init-project-scaffold/quickstart.md`](specs/001-init-project-scaffold/quickstart.md)
 for the full validation walkthrough.
+
+## API endpoints
+
+- `POST /api/v1/auth/register` — create an account (`pending_verification`);
+  triggers a verification email in the background. See
+  [`specs/002-user-registration/contracts/auth-api.md`](specs/002-user-registration/contracts/auth-api.md).
+- `POST /api/v1/auth/verify-email` — activate an account with its verification
+  token.
+
+See [`specs/002-user-registration/quickstart.md`](specs/002-user-registration/quickstart.md)
+for the full registration/verification validation walkthrough (backend and
+frontend).
 
 ## Running services individually (local development)
 
